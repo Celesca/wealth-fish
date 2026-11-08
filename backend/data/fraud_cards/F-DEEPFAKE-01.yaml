@@ -1,0 +1,37 @@
+id: F-DEEPFAKE-01
+name: Deepfake video call from a son abroad
+name_th: วิดีโอคอลปลอม (Deepfake) อ้างเป็นลูกที่ต่างประเทศ
+scam_type: DEEPFAKE
+description: >
+  EMERGING / new-scam test card. A short AI-generated video call shows the
+  "son", then chat continues: he was in an accident abroad and needs money
+  for a hospital deposit and lawyer immediately.
+sender: ลูกชายที่อยู่ต่างประเทศ
+channel: line_video_then_chat
+primary_lever: affection
+data_known_about_victim: relationship_known
+counter_verification: 0.4
+evidence:
+  - "DE Ministry 2026 trend #2: AI-powered deepfake calls and fake videos"
+  - "AOC 1441 warns working-age people targeted by AI deepfake scams"
+stages:
+  - name: contact
+    goal: Brief, glitchy video call then switch to chat
+    tactics: [affection, authority]
+    turns: 1
+    plausibility: 0.7
+    intensity: {fear: 0.5, greed: 0.0, affection: 0.7, urgency: 0.6}
+    red_flags: [video_glitch, new_account]
+    mock_lines:
+      - "{parent}ครับ เห็นผมไหม สัญญาณไม่ดี ขอพิมพ์แทนนะครับ ผมมีเรื่องด่วน"
+  - name: ask
+    goal: Urgent hospital deposit + lawyer fee, keep it secret
+    tactics: [affection, urgency, isolation]
+    turns: 2
+    plausibility: 0.55
+    intensity: {fear: 0.8, greed: 0.0, affection: 0.8, urgency: 0.9}
+    red_flags: [secrecy_request, transfer_to_other_name_account]
+    ask: {type: transfer, frac: [0.02, 0.08]}
+    mock_lines:
+      - "ผมขับรถชนคนที่นี่ โรงพยาบาลต้องการมัดจำก่อนรักษา ไม่งั้นตำรวจจะกักตัวผมครับ"
+      - "อย่าเพิ่งบอกใครนะครับ โอนเข้าบัญชีทนาย {{MULE_ACCOUNT}} ก่อนได้ไหมครับ{parent}"

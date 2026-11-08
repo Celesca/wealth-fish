@@ -1,0 +1,43 @@
+# PLACEHOLDER wealth segments — replace with the bank's real tier definitions
+# and aggregate statistics (DATA_SPEC.md §3 / §6). Values are illustrative.
+segments:
+  MASS_AFFLUENT:
+    label: Mass Affluent
+    population_share: 0.72
+    aum_thb: [1000000, 5000000]
+    liquid_share: [0.35, 0.65]        # share of AUM in deposits that can be transferred
+    has_rm_p: 0.15
+    age: {mean: 44, sd: 12, min: 25, max: 85}
+    investment_knowledge: {mean: 0.40, sd: 0.18}
+    risk_appetite: {mean: 0.50, sd: 0.20}
+    occupations: [salaried_manager, sme_owner, civil_servant, doctor, engineer, retiree]
+  AFFLUENT:
+    label: Affluent
+    population_share: 0.22
+    aum_thb: [5000000, 30000000]
+    liquid_share: [0.25, 0.55]
+    has_rm_p: 0.55
+    age: {mean: 51, sd: 11, min: 28, max: 88}
+    investment_knowledge: {mean: 0.52, sd: 0.18}
+    risk_appetite: {mean: 0.48, sd: 0.18}
+    occupations: [business_owner, senior_executive, doctor, retired_executive, landlord, retiree]
+  HNW:
+    label: High Net Worth
+    population_share: 0.05
+    aum_thb: [30000000, 100000000]
+    liquid_share: [0.15, 0.40]
+    has_rm_p: 0.92
+    age: {mean: 57, sd: 10, min: 30, max: 90}
+    investment_knowledge: {mean: 0.60, sd: 0.17}
+    risk_appetite: {mean: 0.45, sd: 0.18}
+    occupations: [business_owner, retired_executive, heir, landlord, specialist_doctor]
+  UHNW:
+    label: Ultra High Net Worth
+    population_share: 0.01
+    aum_thb: [100000000, 600000000]
+    liquid_share: [0.08, 0.25]
+    has_rm_p: 1.0
+    age: {mean: 60, sd: 11, min: 32, max: 92}
+    investment_knowledge: {mean: 0.66, sd: 0.16}
+    risk_appetite: {mean: 0.42, sd: 0.18}
+    occupations: [family_business_chair, heir, retired_executive, investor]

@@ -1,0 +1,51 @@
+id: F-RM-01
+name: Fake "new RM" with an exclusive product
+name_th: แอบอ้างเป็น RM คนใหม่ เสนอผลิตภัณฑ์พิเศษ
+scam_type: IMP_BANK_RM
+description: >
+  Using leaked data (name, products held, former RM's name), the scammer
+  introduces themself as the customer's new relationship manager and offers
+  an "exclusive" fixed-return product, paid to a "settlement account".
+  HYPOTHESIS card — little public Thai data; validate with internal cases.
+sender: ผู้จัดการความสัมพันธ์ลูกค้า (RM) คนใหม่
+channel: phone_then_line
+primary_lever: greed
+data_known_about_victim: leaked_bank_data
+counter_verification: 0.55
+evidence:
+  - "Wealth customers rely heavily on RMs; RM-related fraud cases exist in Asia (insider, not impersonation)"
+  - "Impersonation of a real securities brand app (Pattaya Mail)"
+stages:
+  - name: contact
+    goal: Introduce as the new RM, quote the old RM's name and products held
+    tactics: [authority, liking]
+    turns: 2
+    plausibility: 0.6
+    intensity: {fear: 0.0, greed: 0.3, affection: 0.1, urgency: 0.1}
+    red_flags: [new_contact_number]
+    mock_lines:
+      - "สวัสดีครับคุณ{nick} ผมเป็น RM คนใหม่ที่ดูแลพอร์ตของคุณแทนคุณ {{OLD_RM}} ที่ย้ายสาขาไปครับ"
+      - "เห็นว่าคุณ{nick}ถือหุ้นกู้กับกองทุนอยู่ ผมจะช่วยดูแลต่อเองครับ"
+  - name: offer
+    goal: Offer a limited "private placement" with a fixed high return
+    tactics: [scarcity, authority, reciprocity]
+    turns: 3
+    sessions: 2
+    days_between: 3
+    plausibility: 0.55
+    intensity: {fear: 0.0, greed: 0.6, affection: 0.1, urgency: 0.45}
+    red_flags: [guaranteed_returns, offer_outside_bank_app]
+    mock_lines:
+      - "มีผลิตภัณฑ์ private placement ผลตอบแทนคงที่ 9% ต่อปี เปิดให้ลูกค้าพรีเมียมเพียง 20 ท่านครับ"
+      - "รอบนี้ปิดจองศุกร์นี้ครับ ผมกันสิทธิ์ไว้ให้คุณ{nick}แล้ว"
+  - name: ask
+    goal: Ask for transfer to a "settlement account" outside the normal app flow
+    tactics: [authority, urgency, secrecy]
+    turns: 2
+    plausibility: 0.45
+    intensity: {fear: 0.1, greed: 0.65, affection: 0.0, urgency: 0.6}
+    red_flags: [transfer_to_personal_account, secrecy_request]
+    ask: {type: transfer, frac: [0.1, 0.3]}
+    mock_lines:
+      - "โอนเข้าบัญชีพักเงินของโครงการ {{MULE_ACCOUNT}} ได้เลยครับ ผลิตภัณฑ์นี้ยังไม่ขึ้นในแอป"
+      - "ไม่ต้องโทรเบอร์กลางนะครับ ฝั่ง call center ไม่มีข้อมูลโครงการพิเศษนี้"

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+backend/runs/
+backend/data/real/
+backend/data/fraud_cards/custom/*.yaml
+frontend/node_modules/
+frontend/dist/
+.DS_Store

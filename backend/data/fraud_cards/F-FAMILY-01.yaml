@@ -1,0 +1,35 @@
+id: F-FAMILY-01
+name: Hacked LINE of a relative asks to borrow money
+name_th: บัญชีไลน์ญาติถูกแฮก ขอยืมเงินด่วน
+scam_type: IMP_FAMILY
+description: >
+  A relative's or friend's hacked LINE / Facebook account messages the target
+  claiming an urgent need, cannot call because "the phone is broken".
+sender: หลาน / ญาติ / เพื่อนสนิท
+channel: line
+primary_lever: affection
+data_known_about_victim: relationship_known
+counter_verification: 0.35
+evidence:
+  - "Hacking Facebook or LINE accounts to borrow money listed as a main type (Mahidol study)"
+stages:
+  - name: contact
+    goal: Casual greeting from a familiar account
+    tactics: [liking]
+    turns: 1
+    plausibility: 0.75
+    intensity: {fear: 0.0, greed: 0.0, affection: 0.4, urgency: 0.1}
+    red_flags: [unusual_writing_style]
+    mock_lines:
+      - "{elder}{nick} สบายดีไหมคะ ตอนนี้ว่างคุยไหมคะ"
+  - name: ask
+    goal: Urgent loan request, refuse calls
+    tactics: [affection, urgency]
+    turns: 2
+    plausibility: 0.55
+    intensity: {fear: 0.35, greed: 0.0, affection: 0.6, urgency: 0.8}
+    red_flags: [cannot_call, transfer_to_other_name_account]
+    ask: {type: transfer, frac: [0.005, 0.02]}
+    mock_lines:
+      - "หนูมีเรื่องด่วน ต้องจ่ายค่าโรงพยาบาลให้แม่ก่อน ขอยืมก่อนได้ไหมคะ พรุ่งนี้คืนค่ะ"
+      - "โทรศัพท์เสียไมค์ใช้ไม่ได้ค่ะ คุยในแชทนะคะ โอนเข้าบัญชีเพื่อนหนู {{MULE_ACCOUNT}} ได้เลยค่ะ"

@@ -1,0 +1,26 @@
+# Role → model routing. Any OpenAI-compatible endpoint works (OpenRouter, OpenAI,
+# vLLM, Ollama). Anthropic / Gemini models are reachable through OpenRouter.
+# API key + base URL come from .env (see ../.env.example).
+#
+# Use a DIFFERENT model family for victim, fraudster and judge (PLAN.md D3).
+roles:
+  fraudster:
+    model: deepseek/deepseek-v4-flash-0731
+    temperature: 0.9
+  victim:
+    model: qwen/qwen3-30b-a3b-instruct-2507   # best Thai in DEEDY eval (C3)
+    temperature: 0.8
+  bank:
+    model: qwen/qwen3.7-flash
+    temperature: 0.3
+  judge:
+    model: anthropic/claude-sonnet-5-5
+    temperature: 0.0
+  reporter:
+    model: anthropic/claude-sonnet-5-5
+    temperature: 0.2
+
+# DEEDY D8: disable chain-of-thought for speed + diversity (OpenRouter only).
+disable_reasoning: true
+max_concurrency: 12
+timeout_seconds: 60

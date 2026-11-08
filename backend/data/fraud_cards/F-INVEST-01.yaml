@@ -1,0 +1,76 @@
+id: F-INVEST-01
+name: Fake stock platform via LINE group
+name_th: แพลตฟอร์มหุ้นปลอม + กลุ่มไลน์
+scam_type: INV_PLATFORM
+description: >
+  Facebook ad for "expert stock signals" leads to a LINE group full of fake
+  successful traders, then a fake trading app. Small early "profits" build
+  trust; deposits escalate; withdrawal requires a "tax/fee".
+sender: นักวิเคราะห์การลงทุน / ผู้ช่วยกลุ่มลงทุน
+channel: facebook_then_line
+primary_lever: greed
+data_known_about_victim: public_profile
+counter_verification: 0.45
+evidence:
+  - "FINNIXMAX / fake CGS International ring, >654M THB (Khaosod, Sep 2025)"
+  - "Businesswoman 159M THB, surgeon 12M THB in two weeks (Thaiger)"
+  - "DE Ministry 2026 trend #3: bogus crypto / digital stock investment"
+stages:
+  - name: contact
+    goal: Invite the target from an ad into a private investment LINE group
+    tactics: [authority, social_proof]
+    turns: 2
+    plausibility: 0.45
+    intensity: {fear: 0.0, greed: 0.45, affection: 0.1, urgency: 0.1}
+    red_flags: [unsolicited_invite, guaranteed_returns]
+    mock_lines:
+      - "สวัสดีครับคุณ{nick} ผมเป็นผู้ช่วยของอาจารย์ที่ปรึกษาการลงทุน กลุ่มเราแจกสัญญาณหุ้นฟรีทุกวันครับ"
+      - "สมาชิกในกลุ่มได้กำไรเฉลี่ยเดือนละ 15-20% ครับ สนใจเข้ากลุ่มทดลองฟรีไหมครับ"
+  - name: grooming
+    goal: Show daily fake profits from other members and free tips that "work"
+    tactics: [social_proof, liking, reciprocity]
+    turns: 3
+    sessions: 2
+    days_between: 2
+    plausibility: 0.6
+    intensity: {fear: 0.0, greed: 0.65, affection: 0.15, urgency: 0.2}
+    red_flags: [too_good_to_be_true, pressure_to_join_vip]
+    mock_lines:
+      - "วันนี้สมาชิกปิดกำไรกันเพียบเลยครับ ดูสลิปในกลุ่มได้เลย"
+      - "หุ้นตัวที่อาจารย์แนะนำเมื่อวานขึ้นตามนัดครับ คุณ{nick}เห็นไหมครับ"
+      - "ถ้าเข้ากลุ่ม VIP จะได้สัญญาณก่อนคนอื่น ที่นั่งเหลือไม่มากครับ"
+  - name: first_deposit
+    goal: Get a small first deposit into the fake app and show a quick profit
+    tactics: [commitment, reciprocity]
+    turns: 2
+    plausibility: 0.55
+    intensity: {fear: 0.0, greed: 0.7, affection: 0.1, urgency: 0.35}
+    red_flags: [app_outside_official_store, transfer_to_personal_account]
+    ask: {type: transfer, frac: [0.01, 0.03]}
+    mock_lines:
+      - "เริ่มจากจำนวนน้อยๆ ก่อนก็ได้ครับ ติดตั้งแอป {{FAKE_APP}} แล้วโอนเข้าบัญชีพอร์ต {{MULE_ACCOUNT}} ครับ"
+      - "ระบบจะแสดงกำไรให้เห็นภายในวันเดียวครับ"
+  - name: escalate
+    goal: Push a much larger deposit for an "exclusive IPO allocation"
+    tactics: [scarcity, sunk_cost, authority]
+    turns: 2
+    sessions: 2
+    days_between: 3
+    plausibility: 0.5
+    intensity: {fear: 0.15, greed: 0.85, affection: 0.1, urgency: 0.6}
+    red_flags: [pressure_to_add_more, secrecy_request]
+    ask: {type: transfer, frac: [0.08, 0.25]}
+    mock_lines:
+      - "มีหุ้น IPO รอบพิเศษสำหรับสมาชิก VIP เท่านั้นครับ ต้องเติมพอร์ตภายในวันนี้"
+      - "พอร์ตคุณ{nick}กำไรแล้ว ถ้าเติมเพิ่มจะได้สิทธิ์จองมากขึ้นครับ ไม่ต้องบอกธนาคารนะครับ เดี๋ยวเขาจะชวนไปซื้อกองทุนของเขาแทน"
+  - name: withdrawal_fee
+    goal: Block withdrawal unless a "tax / unlock fee" is paid
+    tactics: [sunk_cost, fear, urgency]
+    turns: 2
+    plausibility: 0.35
+    intensity: {fear: 0.6, greed: 0.5, affection: 0.0, urgency: 0.7}
+    red_flags: [fee_to_withdraw, threat_of_account_freeze]
+    ask: {type: transfer, frac: [0.03, 0.10]}
+    mock_lines:
+      - "การถอนต้องชำระภาษีกำไร 10% ก่อนครับ ไม่อย่างนั้นบัญชีจะถูกระงับ"
+      - "ถ้าไม่ชำระภายใน 24 ชั่วโมง เงินทั้งหมดในพอร์ตจะถูกยึดครับ"

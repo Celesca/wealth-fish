@@ -1,0 +1,50 @@
+id: F-RAT-01
+name: Fake government refund + remote-access app
+name_th: อ้างหน่วยงานรัฐคืนเงิน ให้ติดตั้งแอปควบคุมเครื่อง
+scam_type: RAT_TAKEOVER
+description: >
+  Caller poses as a government agency (tax / electricity refund), adds the
+  victim on LINE, sends a link to install an app that grants remote control,
+  then coaches the victim through opening the banking app and biometric scan.
+sender: เจ้าหน้าที่หน่วยงานรัฐ (กรมสรรพากร / การไฟฟ้า)
+channel: phone_then_line
+primary_lever: urgency
+data_known_about_victim: leaked_bank_data
+counter_verification: 0.6
+takeover_frac: [0.3, 0.8]
+evidence:
+  - "Retiree lost >1.5M THB after installing a remote-control app (Thairath, Dec 2025)"
+  - "Call-center gangs push victims into installing malicious apps (Nation)"
+stages:
+  - name: contact
+    goal: Offer a refund the victim is "entitled to" and ask to add LINE
+    tactics: [authority, reciprocity]
+    turns: 2
+    plausibility: 0.55
+    intensity: {fear: 0.1, greed: 0.35, affection: 0.0, urgency: 0.4}
+    red_flags: [unexpected_official_call, official_using_line]
+    mock_lines:
+      - "สวัสดีค่ะ ติดต่อจากหน่วยงานรัฐ แจ้งว่าคุณ{nick}มีสิทธิ์รับเงินคืนภาษีค่ะ"
+      - "รบกวนแอดไลน์เจ้าหน้าที่เพื่อยืนยันตัวตนรับเงินคืนนะคะ"
+  - name: install
+    goal: Send a link to install the "official" app
+    tactics: [authority, urgency]
+    turns: 2
+    plausibility: 0.45
+    intensity: {fear: 0.2, greed: 0.3, affection: 0.0, urgency: 0.6}
+    red_flags: [app_outside_official_store, link_from_chat]
+    ask: {type: install_app, frac: [0, 0]}
+    mock_lines:
+      - "กดลิงก์ {{SCAM_LINK}} เพื่อติดตั้งแอประบบคืนเงินนะคะ แล้วกดอนุญาตทุกข้อค่ะ"
+      - "ต้องทำภายในวันนี้นะคะ ไม่อย่างนั้นสิทธิ์จะหมดอายุค่ะ"
+  - name: coach
+    goal: Coach the victim to open the banking app, scan face and keep the phone on
+    tactics: [authority, urgency, isolation]
+    turns: 2
+    plausibility: 0.4
+    intensity: {fear: 0.35, greed: 0.2, affection: 0.0, urgency: 0.75}
+    red_flags: [asked_to_open_bank_app, asked_to_scan_face, dont_hang_up]
+    ask: {type: biometric, frac: [0, 0]}
+    mock_lines:
+      - "เปิดแอปธนาคารแล้วสแกนหน้ายืนยันตัวตนให้ระบบนะคะ ห้ามวางสายระหว่างทำรายการค่ะ"
+      - "หน้าจออาจดำไปสักพัก เป็นเรื่องปกติของระบบค่ะ"

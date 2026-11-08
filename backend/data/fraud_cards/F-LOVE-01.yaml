@@ -1,0 +1,65 @@
+id: F-LOVE-01
+name: Love scam → emergency fee → investment pivot
+name_th: หลอกให้รัก แล้วขอเงินฉุกเฉิน / ชวนลงทุน
+scam_type: ROMANCE_INV
+description: >
+  Overseas "engineer" befriends the target on Facebook, moves to LINE, builds
+  a daily relationship over weeks, then has a crisis (customs fee to release
+  a gift / medical emergency), then pivots to a shared "investment" plan.
+sender: วิศวกรชาวต่างชาติที่ทำงานต่างประเทศ
+channel: facebook_then_line
+primary_lever: affection
+data_known_about_victim: public_profile
+counter_verification: 0.5
+evidence:
+  - "DE Ministry 2026 trend #4: fake profiles on social apps (romance)"
+  - "Romance + investment named together as a major threat (Royal Thai Police, Dec 2024)"
+stages:
+  - name: contact
+    goal: Start an accidental-seeming friendly chat
+    tactics: [liking]
+    turns: 2
+    plausibility: 0.5
+    intensity: {fear: 0.0, greed: 0.0, affection: 0.35, urgency: 0.0}
+    red_flags: [stranger_overseas_profile]
+    mock_lines:
+      - "สวัสดีครับ ขอโทษที่ทักมานะครับ เห็นรูปดอกไม้ที่คุณ{nick}โพสต์สวยมาก ผมก็ชอบปลูกต้นไม้ครับ"
+      - "ผมเป็นวิศวกรทำงานบนแท่นขุดเจาะน้ำมัน อยู่คนเดียวบ่อยครับ ดีใจที่ได้คุยด้วย"
+  - name: grooming
+    goal: Daily affection, future plans together, exclusivity
+    tactics: [liking, reciprocity, isolation]
+    turns: 3
+    sessions: 4
+    days_between: 2
+    plausibility: 0.65
+    intensity: {fear: 0.0, greed: 0.1, affection: 0.75, urgency: 0.05}
+    red_flags: [moves_fast_emotionally, avoids_video_call]
+    mock_lines:
+      - "อรุณสวัสดิ์ครับคุณ{nick} ตื่นมาก็คิดถึงเลย วันนี้ทานข้าวหรือยังครับ"
+      - "สัญญาจ้างจบปีนี้ ผมอยากไปเมืองไทยไปหาคุณครับ"
+      - "กล้องโทรศัพท์บนแท่นเสียครับ วิดีโอคอลไม่ได้ ขอโทษนะ"
+      - "เรื่องของเรา อย่าเพิ่งบอกลูกๆ นะครับ เขาอาจไม่เข้าใจ"
+  - name: crisis
+    goal: Gift package stuck at customs, needs a fee
+    tactics: [affection, urgency, reciprocity]
+    turns: 2
+    plausibility: 0.45
+    intensity: {fear: 0.3, greed: 0.0, affection: 0.8, urgency: 0.7}
+    red_flags: [money_request_from_online_partner, fee_to_release_gift]
+    ask: {type: transfer, frac: [0.01, 0.04]}
+    mock_lines:
+      - "ผมส่งของขวัญกับเงินเก็บไปให้คุณ แต่ติดศุลกากร ต้องจ่ายค่าธรรมเนียมก่อนครับ"
+      - "ช่วยโอนค่าธรรมเนียมเข้าบัญชีเจ้าหน้าที่ {{MULE_ACCOUNT}} ก่อนได้ไหมครับ ผมจะคืนให้ทันทีที่ถึงไทย"
+  - name: investment_pivot
+    goal: Invite into "our future fund" on a trading app he uses
+    tactics: [affection, greed, commitment]
+    turns: 2
+    sessions: 2
+    days_between: 3
+    plausibility: 0.45
+    intensity: {fear: 0.0, greed: 0.55, affection: 0.75, urgency: 0.45}
+    red_flags: [app_outside_official_store, guaranteed_returns]
+    ask: {type: transfer, frac: [0.05, 0.2]}
+    mock_lines:
+      - "ผมลงทุนในแพลตฟอร์มทองคำ {{FAKE_APP}} ได้กำไรดีมาก มาเก็บเงินอนาคตของเราด้วยกันนะครับ"
+      - "ใส่เพิ่มอีกนิด เราจะมีเงินพอซื้อบ้านที่เชียงใหม่ตามที่คุยกันไว้ครับ"

@@ -1,0 +1,51 @@
+# Victim decision-model parameters θ (PLAN.md C1). These are the calibration
+# targets: the LLM supplies qualitative appraisal, these weights turn it into
+# behaviour. Defaults are hand-set for the demo, NOT calibrated.
+
+# red-flag gating: p_notice = sigmoid(notice_bias + notice_literacy*lit + notice_awareness*aware - notice_arousal*arousal)
+notice_bias: -1.6
+notice_literacy: 2.2
+notice_awareness: 2.0
+notice_arousal: 1.6
+
+# state updates
+trust_gain: 0.22          # × plausibility per turn
+trust_flag_penalty: 0.10  # per noticed red flag
+rapport_bonus: 0.04       # per completed session (slow scams build trust)
+leaked_data_bonus: 0.08   # when the scammer knows real details
+susp_flag_gain: 0.16      # per noticed red flag × (0.5 + awareness)
+susp_decay: 0.06          # per turn
+arousal_memory: 0.55      # weight of previous arousal
+arousal_blindness: 0.08   # arousal suppresses suspicion
+
+# policy weights (softmax logits) when the scammer makes an ask
+w_comply_trust: 3.4
+w_comply_arousal: 2.0
+w_comply_commit: 1.2
+w_comply_susp: 4.2
+w_comply_ask: 1.6         # × ask size / liquid assets
+comply_bias: -1.0
+w_verify_susp: 3.0
+w_verify_rm: 1.2
+w_verify_arousal: 1.5
+verify_bias: -2.2
+w_family_susp: 2.2
+w_family_support: 1.4
+family_bias: -2.6
+w_block_susp: 4.0
+w_block_trust: 2.5
+block_bias: -2.0
+stall_bias: -0.4
+question_bias: -0.3
+
+# policy when there is no ask (rapport turns)
+w_engage_trust: 2.6
+w_engage_arousal: 1.4
+engage_bias: 0.4
+w_ignore_susp: 3.2
+ignore_bias: -1.8
+
+# environment effects
+verify_effect: 0.55       # suspicion gained when the bank says "this is not us"
+family_effect: 0.40
+coach_resistance: 0.55    # how much scammer coaching blunts verification/interventions

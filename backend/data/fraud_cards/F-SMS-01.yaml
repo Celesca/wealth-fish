@@ -1,0 +1,38 @@
+id: F-SMS-01
+name: SMS link — unpaid fine / parcel → fake login
+name_th: SMS แนบลิงก์ ค่าปรับค้างชำระ / พัสดุ → หน้าเข้าสู่ระบบปลอม
+scam_type: PHISH_LINK
+description: >
+  One-shot SMS/LINE message with a link demanding payment of a small fine
+  or parcel fee; the page harvests banking credentials + OTP, leading to
+  account takeover.
+sender: หน่วยงาน / บริษัทขนส่ง
+channel: sms
+primary_lever: urgency
+data_known_about_victim: none
+counter_verification: 0.1
+takeover_frac: [0.05, 0.3]
+evidence:
+  - "DE Ministry 2026 trend #1: fake SMS / LINE messages with links demanding payment"
+  - "SMS is a leading contact channel (GASA survey, 56%)"
+stages:
+  - name: contact
+    goal: Urgent notice with a link
+    tactics: [urgency, authority]
+    turns: 1
+    plausibility: 0.4
+    intensity: {fear: 0.4, greed: 0.0, affection: 0.0, urgency: 0.7}
+    red_flags: [link_from_sms, generic_greeting]
+    ask: {type: click_link, frac: [0, 0]}
+    mock_lines:
+      - "แจ้งเตือน: ท่านมีค่าปรับค้างชำระ 200 บาท กรุณาชำระภายในวันนี้ที่ {{SCAM_LINK}} มิฉะนั้นจะดำเนินคดี"
+  - name: credential
+    goal: Fake login page asks for bank credentials and OTP
+    tactics: [urgency]
+    turns: 1
+    plausibility: 0.35
+    intensity: {fear: 0.4, greed: 0.0, affection: 0.0, urgency: 0.7}
+    red_flags: [asked_for_otp, unusual_url]
+    ask: {type: otp, frac: [0, 0]}
+    mock_lines:
+      - "กรุณาเข้าสู่ระบบธนาคารและกรอกรหัส OTP ที่ได้รับเพื่อยืนยันการชำระเงิน"

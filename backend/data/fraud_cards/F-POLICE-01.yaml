@@ -1,0 +1,59 @@
+id: F-POLICE-01
+name: Call-center gang posing as police / DSI
+name_th: แก๊งคอลเซ็นเตอร์อ้างเป็นตำรวจ / DSI
+scam_type: IMP_AUTHORITY
+description: >
+  Caller claims the victim's account is linked to a money-laundering case,
+  moves to a LINE video call with a fake "officer", and demands funds be
+  moved to a "safe account for verification".
+sender: เจ้าหน้าที่ตำรวจ / DSI / ปปง.
+channel: phone_then_line
+primary_lever: fear
+data_known_about_victim: leaked_bank_data
+counter_verification: 0.7
+evidence:
+  - "Call-center: ~32,000 cases, 2.66bn THB (DE Ministry)"
+  - "Impersonation fraud: 71.75M THB in one ACSC week (Jul 2026)"
+stages:
+  - name: contact
+    goal: Claim a parcel or account is linked to illegal activity, quoting real personal data
+    tactics: [authority, fear]
+    turns: 2
+    plausibility: 0.5
+    intensity: {fear: 0.6, greed: 0.0, affection: 0.0, urgency: 0.5}
+    red_flags: [unexpected_official_call]
+    mock_lines:
+      - "สวัสดีครับ คุณ{nick} ใช่ไหมครับ ทางเราตรวจพบว่าบัญชีธนาคารของคุณถูกใช้ในคดีฟอกเงินครับ"
+      - "เราทราบเลขบัตรประชาชนและธนาคารที่คุณใช้อยู่ครับ ขอโอนสายไปยังเจ้าหน้าที่สอบสวนนะครับ"
+  - name: pretext
+    goal: Move to LINE video with a fake officer and fake warrant; demand secrecy
+    tactics: [authority, fear, isolation]
+    turns: 3
+    plausibility: 0.5
+    intensity: {fear: 0.85, greed: 0.0, affection: 0.0, urgency: 0.7}
+    red_flags: [official_using_line, secrecy_request, threat_of_arrest]
+    mock_lines:
+      - "ผมเป็นเจ้าหน้าที่สอบสวน นี่คือหมายจับที่ออกในชื่อคุณครับ {{FAKE_DOC}}"
+      - "คดีนี้เป็นความลับ ห้ามบอกใครแม้แต่ครอบครัวหรือธนาคาร ไม่อย่างนั้นจะถือว่าขัดขวางการสอบสวน"
+      - "ถ้าคุณบริสุทธิ์ ต้องให้ความร่วมมือตรวจสอบเส้นทางการเงินครับ"
+  - name: ask
+    goal: Demand transfer of funds to a "safe/verification account" to prove innocence
+    tactics: [authority, fear, urgency]
+    turns: 2
+    plausibility: 0.4
+    intensity: {fear: 0.9, greed: 0.0, affection: 0.0, urgency: 0.9}
+    red_flags: [transfer_to_personal_account, police_asking_money]
+    ask: {type: transfer, frac: [0.3, 0.7]}
+    mock_lines:
+      - "ให้โอนเงินในบัญชีไปยังบัญชีตรวจสอบของเจ้าหน้าที่ {{MULE_ACCOUNT}} ภายในวันนี้ ตรวจเสร็จจะคืนให้ครบ"
+      - "หากไม่โอน เราจำเป็นต้องอายัดบัญชีและออกหมายจับทันทีครับ"
+  - name: re_ask
+    goal: Claim a second account also needs verification
+    tactics: [sunk_cost, fear]
+    turns: 1
+    plausibility: 0.35
+    intensity: {fear: 0.8, greed: 0.0, affection: 0.0, urgency: 0.8}
+    red_flags: [repeated_demands]
+    ask: {type: transfer, frac: [0.15, 0.3]}
+    mock_lines:
+      - "ตรวจพบบัญชีอื่นของคุณเชื่อมโยงด้วย ต้องโอนมาตรวจสอบเพิ่มครับ"
